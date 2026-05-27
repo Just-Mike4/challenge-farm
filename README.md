@@ -65,3 +65,8 @@ Farmily/
 
 - Storage is intentionally in-memory for this challenge and resets when the process restarts.
 
+
+**Run via** : python -m uvicorn app.main:app --reload
+
+
+**Test via** : python -m pytest

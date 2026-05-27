@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import re
 import uuid
 
@@ -97,7 +97,8 @@ def register_farm(data: FarmRegistration) -> dict:
         )
 
     farm_id = str(uuid.uuid4())
-    created_at = datetime.now(timezone.utc).isoformat()
+    wat_tz = timezone(timedelta(hours=1))
+    created_at = datetime.now(wat_tz).isoformat()
 
     record = {
         **data.model_dump(),
